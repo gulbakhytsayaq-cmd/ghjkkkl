@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cinema Premium | Movie Portal</title>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap");
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Plus Jakarta Sans", sans-serif;
+      }
+
+      body {
+        background-color: #050505;
+        color: #ffffff;
+        line-height: 1.6;
+      }
+
+      /* HEADER */
+      header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 25px 8%;
+        position: sticky;
+        top: 0;
+        background: rgba(5, 5, 5, 0.8);
+        backdrop-filter: blur(20px);
+        z-index: 1000;
+      }
+
+      .logo {
+        font-size: 35px;
+        font-weight: 800;
+        letter-spacing: -1px;
+        background: linear-gradient(135deg, #ff4d4d 0%, #f9cb28 100%);
+        -webkit-background-clip: text;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      nav a {
+        color: #999;
+        text-decoration: none;
+        margin-left: 30px;
+        font-size: 14px;
+        font-weight: 600;
+        transition: 0.3s;
+      }
+
+      nav a:hover {
+        color: #fff;
+      }
+
+      .main-container {
+        max-width: 1400px;
+        margin: 60px auto;
+        padding: 0 5%;
+      }
+
+      .section-title {
+        font-size: 32px;
+        font-weight: 800;
+        margin-bottom: 40px;
+        display: flex;
+        align-items: center;
+        gap: 15px;
+      }
+
+      .section-title::before {
+        content: "";
+        width: 5px;
+        height: 35px;
+        background: #ff4d4d;
+        border-radius: 10px;
+      }
+
+      .movie-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        grid-template-rows: auto;
+        gap: 30px;
+      }
+
+      һ .movie-card {
+        position: relative;
+        border-radius: 24px;
+        overflow: hidden;
+        background: #111;
+        transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+        cursor: pointer;
+        border: 1.7px solid rgba(255, 255, 255, 0.05);
+        z-index: 0;
+      }
+
+      .movie-card:hover {
+        transform: translateY(-1px) scale(0.1s);
+        border-color: rgba(255, 77, 77, 0.4);
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+      }
+
+      .poster-wrapper {
+        position: relative;
+        height: 420px;
+      }
+
+      .movie-card img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: 0.5s;
+      }
+
+      .movie-card:hover img {
+        transform: scale(1.1);
+      }
+
+      .overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to top, #000 0%, rgba(0, 0, 0, 0) 60%);
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        padding: 25px;
+        opacity: 0.9;
+      }
+
+      .movie-info h3 {
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 8px;
+      }
+
+      .movie-meta {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 13px;
+        color: #bbb;
+      }
+
+      .rating {
+        background: rgba(255, 255, 255, 0.1);
+        padding: 4px 10px;
+        border-radius: 8px;
+        color: #f9cb28;
+        font-weight: bold;
+      }
+
+      .genre-tag {
+        color: #ff4d4d;
+        font-weight: 600;
+        text-transform: uppercase;
+        font-size: 11px;
+        letter-spacing: 1px;
+      }
+
+      ::-webkit-scrollbar {
+        width: 10px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #050505;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #222;
+        border-radius: 5px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #ff4d4d;
+      }
+
+      .search-input {
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 12px;
+        padding: 10px 20px;
+        color: white;
+        font-size: 14px;
+        width: 550px;
+        transition: all 0.3s ease;
+        outline: none;
+        margin: 0 20px;
+        height: 45px;
+      }
+
+      .search-input:focus {
+        background: rgba(255, 255, 255, 0.1);
+        border-color: #ff4d4d;
+        box-shadow: 0 0 15px rgba(255, 77, 77, 0.2);
+        width: 550px;
+      }
+
+      .search-input::placeholder {
+        color: #a8a8a8;
+      }
+      .search-input::placeholder {
+        color: #a8a8a8;
+      }
+      .movie-grid.single {
+        grid-template-columns: 300px;
+      }
+      .like1 {
+        position: absolute;
+        width: 20px;
+        top: 10px;
+        right: 10px;
+        z-index: 1;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="logo">CINEMAX</div>
+      <input
+        class="search-input"
+        type="text"
+        name=""
+        id=""
+        placeholder="Search a movie"
+      />
+      <nav>
+        <a class="favourite" href="#">Favourite Movies</a>
+        <a href="#">TV Shows</a>
+        <a href="#">Categories</a>
+        <a
+          class="btn"
+          href="#"
+          style="
+            background: #ff4d4d;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 12px;
+            margin-left: 20px;
+          "
+          >VIP Access</a
+        >
+      </nav>
+    </header>
+
+    <div class="main-container">
+      <h2 class="section-title">New Releases</h2>
+
+      <div class="movie-grid">
+        <!-- <div class="movie-card">
+          <div class="poster-wrapper">
+            <img
+              style="width: 30px; height: 30px"
+              class="like1"
+              src="hd-white-like-heart-icon-silhouette-transparent-png-701751695037047gyd8aew0ge-removebg-preview.png"
+              alt=""
+            />
+            <img
+              src="https://thumbs.dreamstime.com/b/stand-out-crowd-different-creative-idea-concepts-one-red-d-social-media-notification-love-like-heart-pin-icon-pop-up-143278038.jpg"
+              alt="Movie"
+            />
+            <div class="overlay">
+              <div class="movie-info">
+                <span class="genre-tag">${data[i].genres[0]}</span>
+                <h3>${data[i].name}</h3>
+                <div class="movie-meta">
+                  <span class="rating">★${data[i].rating.average}</span>
+                  <span>2008</span>
+                  <span>2h 32m</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div> -->
+      </div>
+    </div>
+    <script>
+      let btn = document.querySelector(".btn");
+      let grid = document.querySelector(".movie-grid");
+      document.addEventListener("DOMContentLoaded", async function add() {
+        let URL = `https://api.tvmaze.com/shows`;
+        let promise = await fetch(URL);
+        let data = await promise.json();
+        console.log(data);
+        for (let i = 0; i < data.length; i++) {
+          let movie = document.createElement("div");
+          movie.innerHTML = ` <div class="movie-card">
+               <div class="poster-wrapper">
+                 <img
+              style="width: 30px; height: 30px"
+              class="like1"
+              src="hd-white-like-heart-icon-silhouette-transparent-png-701751695037047gyd8aew0ge-removebg-preview.png"
+              alt=""
+            />
+                 <img
+                   src="${data[i].image.original}"
+                   alt="Movie"
+                 />
+                 <div class="overlay">
+                   <div class="movie-info">
+                     <span class="genre-tag">${data[i].genres[0]}</span>
+                     <h3>${data[i].name}</h3>
+                     <div class="movie-meta">
+                       <span class="rating">★${data[i].rating.average}</span>
+                       <span>2008</span>
+                       <span>2h 32m</span>
+                     </div>
+                   </div>
+                 </div>
+               </div>
+             </div>`;
+          grid.appendChild(movie);
+
+          let like1 = movie.querySelectorAll(".like1");
+          for (let i = 0; i < like1.length; i++) {
+            like1[i].addEventListener("click", function () {
+              if (
+                like1[i].src.includes(
+                  "4cb3dfa788bdb2c97db08616a58304e4b6dd72d374e551cc419a77c4af6ec16e-removebg-preview.png",
+                )
+              ) {
+                like1[i].src =
+                  "hd-white-like-heart-icon-silhouette-transparent-png-701751695037047gyd8aew0ge-removebg-preview.png";
+              } else {
+                like1[i].src =
+                  "4cb3dfa788bdb2c97db08616a58304e4b6dd72d374e551cc419a77c4af6ec16e-removebg-preview.png";
+              }
+            });
+          }
+
+          let favourite = document.querySelector(".favourite");
+          favourite.addEventListener("click", function () {
+            let cards = document.querySelectorAll(".movie-card");
+            for (let i = 0; i < cards.length; i++) {
+              let likeIcon = cards[i].querySelector(".like1");
+              if (
+                likeIcon.src.includes(
+                  "4cb3dfa788bdb2c97db08616a58304e4b6dd72d374e551cc419a77c4af6ec16e-removebg-preview.png",
+                )
+              ) {
+                cards[i].style.display = "block";
+              } else {
+                cards[i].style.display = "none";
+              }
+            }
+          });
+        }
+      });
+
+      let search = document.querySelector(".search-input");
+      search.addEventListener("keydown", function (e) {
+        if (e.key === "Enter") {
+          document.querySelector(".section-title").style.display = "none";
+          let written = search.value.toLowerCase();
+          let cards = document.querySelectorAll(".movie-card");
+          let found = 0;
+          for (let i = 0; i < cards.length; i++) {
+            let title = cards[i].querySelector("h3").textContent.toLowerCase();
+            if (title.includes(written)) {
+              cards[i].style.display = "block";
+              found++;
+            } else {
+              cards[i].style.display = "none";
+            }
+          }
+          if (found === 1) {
+            grid.classList.add("single");
+          } else {
+            grid.classList.remove("single");
+          }
+        }
+      });
+    </script>
+  </body>
+</html>
